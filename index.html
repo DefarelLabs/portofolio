@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Defarel Permana — Portofolio IT Infrastructure, Network & Full-Stack Web</title>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./dist/output.css" />
+</head>
+<body class="bg-obsidian text-slate-200 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cyan-400 via-violet-500 to-emerald-400 z-[60] shadow-[0_0_12px_rgba(34,211,238,0.8)]"></div>
+
+  <!-- Ambient Background Layers -->
+  <div class="fixed inset-0 -z-20 pointer-events-none overflow-hidden">
+    <div class="bg-grid absolute inset-0 opacity-70"></div>
+    <div class="orb-1 absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-cyan-500/15 blur-[110px]"></div>
+    <div class="orb-2 absolute top-[35%] -right-32 w-[480px] h-[480px] rounded-full bg-violet-600/15 blur-[120px]"></div>
+    <div class="orb-3 absolute bottom-0 left-[25%] w-[380px] h-[380px] rounded-full bg-emerald-500/12 blur-[110px]"></div>
+  </div>
+
+  <!-- Interactive Particle Network Canvas -->
+  <canvas id="particle-canvas" class="fixed inset-0 -z-10 pointer-events-none opacity-65"></canvas>
+
+  <!-- Navbar -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#beranda" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-violet-600 flex items-center justify-center font-black text-obsidian text-sm shadow-lg shadow-cyan-500/25 group-hover:rotate-6 transition-transform duration-300">
+          DP
+        </div>
+        <span class="font-bold tracking-tight text-white text-sm sm:text-base whitespace-nowrap">Defarel<span class="text-cyan-400">.</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#tentang" class="nav-link hover:text-white transition-colors whitespace-nowrap">Tentang</a>
+        <a href="#pengalaman" class="nav-link hover:text-white transition-colors whitespace-nowrap">Pengalaman</a>
+        <a href="#proyek" class="nav-link hover:text-white transition-colors whitespace-nowrap">Proyek</a>
+        <a href="#sertifikasi" class="nav-link hover:text-white transition-colors whitespace-nowrap">Sertifikasi</a>
+        <a href="#keahlian" class="nav-link hover:text-white transition-colors whitespace-nowrap">Keahlian</a>
+        <a href="#sisi-lain" class="nav-link hover:text-white transition-colors whitespace-nowrap">Kehidupan</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="#kontak" class="hidden sm:inline-flex btn-shine items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 hover:-translate-y-0.5 transition-all whitespace-nowrap">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          Hubungi Saya
+        </a>
+        <button id="mobile-menu-btn" aria-label="Buka menu navigasi" class="md:hidden p-2 rounded-xl bg-slate-800/70 border border-slate-700/60 text-slate-200 hover:text-cyan-400 transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-slate-950/95 backdrop-blur-xl border-b border-slate-800/80 px-4 py-4 space-y-2">
+      <a href="#tentang" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 transition-colors">Tentang</a>
+      <a href="#pengalaman" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 transition-colors">Pengalaman</a>
+      <a href="#proyek" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 transition-colors">Proyek</a>
+      <a href="#sertifikasi" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 transition-colors">Sertifikasi</a>
+      <a href="#keahlian" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 transition-colors">Keahlian</a>
+      <a href="#sisi-lain" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 transition-colors">Kehidupan</a>
+      <a href="#kontak" class="mobile-nav-link block mt-2 px-3 py-2.5 text-center rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white text-sm font-semibold">Hubungi Saya</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="beranda" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+      <!-- Hero Background Image Overlay -->
+      <div class="absolute inset-0 -z-10">
+        <img src="./assets/images/hero-bg.jpg" alt="Latar abstrak teknologi futuristik" class="w-full h-full object-cover opacity-35 mix-blend-screen" />
+        <div class="absolute inset-0 bg-gradient-to-b from-obsidian/40 via-obsidian/70 to-obsidian"></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="reveal inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs sm:text-sm font-medium backdrop-blur-md">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+              </span>
+              Terbuka untuk peluang IT Infrastructure, NOC & Web Dev
+            </div>
+
+            <div class="reveal reveal-delay-1 space-y-3">
+              <p class="text-sm sm:text-base font-medium text-slate-400 tracking-wide">Halo, saya <span class="text-white font-semibold">Farel</span> 👋</p>
+              <h1 class="text-4xl sm:text-6xl lg:text-[4.25rem] font-black tracking-tight leading-[1.08] text-white">
+                Defarel <span class="text-shimmer">Permana</span>
+              </h1>
+              <div class="text-lg sm:text-2xl font-semibold text-cyan-300 min-h-[2rem]">
+                <span id="typing-text"></span><span class="typing-cursor"></span>
+              </div>
+            </div>
+
+            <p class="reveal reveal-delay-2 text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+              Mahasiswa S1 Sistem Informasi Universitas Terbuka & lulusan TKJ dengan fokus pada <strong class="text-white">Infrastruktur IT</strong>, <strong class="text-white">Jaringan MikroTik & Linux</strong>, <strong class="text-white">Perakitan Hardware Presisi</strong>, serta <strong class="text-white">Pengembangan Web Full-Stack</strong>. Berbasis di Tangerang, Banten — membangun sistem yang rapi, cepat, dan andal dari kabel hingga kode.
+            </p>
+
+            <div class="reveal reveal-delay-3 flex flex-wrap gap-3 pt-2">
+              <a href="#proyek" class="btn-shine inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 via-sky-500 to-violet-600 text-white text-sm font-semibold shadow-xl shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:-translate-y-0.5 transition-all">
+                <i data-lucide="rocket" class="w-4 h-4"></i>
+                Lihat Karya & Proyek
+              </a>
+              <a href="#sertifikasi" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-slate-900/80 border border-slate-700/80 text-slate-100 text-sm font-semibold hover:border-cyan-400/50 hover:bg-slate-800/80 hover:-translate-y-0.5 transition-all backdrop-blur-md">
+                <i data-lucide="badge-check" class="w-4 h-4 text-cyan-400"></i>
+                Sertifikasi Resmi
+              </a>
+            </div>
+
+            <!-- Quick Social Pills -->
+            <div class="reveal reveal-delay-4 flex flex-wrap items-center gap-3 pt-3">
+              <a href="https://github.com/DefarelLabs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/70 border border-slate-800 text-xs font-medium text-slate-300 hover:text-white hover:border-cyan-400/40 transition-all">
+                <i data-lucide="github" class="w-4 h-4 text-cyan-400"></i>
+                DefarelLabs
+              </a>
+              <a href="https://linkedin.com/in/defarelpermana" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/70 border border-slate-800 text-xs font-medium text-slate-300 hover:text-white hover:border-cyan-400/40 transition-all">
+                <i data-lucide="linkedin" class="w-4 h-4 text-sky-400"></i>
+                defarelpermana
+              </a>
+              <a href="https://permanalaundry.co-id.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/70 border border-slate-800 text-xs font-medium text-slate-300 hover:text-white hover:border-emerald-400/40 transition-all">
+                <i data-lucide="globe" class="w-4 h-4 text-emerald-400"></i>
+                permanalaundry.co-id.id
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Floating Interactive Profile Card -->
+          <div class="lg:col-span-5 reveal reveal-delay-2">
+            <div class="animate-float">
+              <div class="glass-card tilt-card rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                  </div>
+                  <span class="text-[11px] font-mono text-cyan-300/90 bg-cyan-500/10 border border-cyan-500/20 px-2.5 py-1 rounded-full">defarel@labs:~</span>
+                </div>
+
+                <div class="font-mono text-xs sm:text-[13px] space-y-2.5 bg-slate-950/75 rounded-2xl p-4 border border-slate-800/80 leading-relaxed">
+                  <p><span class="text-emerald-400">$</span> <span class="text-slate-300">whoami</span></p>
+                  <p class="text-cyan-300 pl-3">Defarel Permana — Tangerang, Banten</p>
+                  <p class="pt-1"><span class="text-emerald-400">$</span> <span class="text-slate-300">cat roles.json</span></p>
+                  <div class="pl-3 text-slate-300">
+                    [<br />
+                    &nbsp;&nbsp;<span class="text-amber-300">"IT Infrastructure & NOC"</span>,<br />
+                    &nbsp;&nbsp;<span class="text-violet-300">"Hardware & QC Operator"</span>,<br />
+                    &nbsp;&nbsp;<span class="text-cyan-300">"Full-Stack Web Developer"</span>,<br />
+                    &nbsp;&nbsp;<span class="text-emerald-300">"Founder: Permana Laundry"</span><br />
+                    ]
+                  </div>
+                  <p class="pt-1"><span class="text-emerald-400">$</span> <span class="text-slate-300">status --certs</span></p>
+                  <p class="text-emerald-300 pl-3">✓ MTCNA · BNSP TKJ · RH124 · LFS158 · SC-900</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 text-center">
+                  <div class="rounded-2xl bg-slate-900/80 border border-slate-800/80 p-3 hover:border-cyan-400/40 transition-colors">
+                    <div class="text-2xl font-black text-cyan-400 counter" data-target="6">0</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Sertifikasi Resmi</div>
+                  </div>
+                  <div class="rounded-2xl bg-slate-900/80 border border-slate-800/80 p-3 hover:border-violet-400/40 transition-colors">
+                    <div class="text-2xl font-black text-violet-400 counter" data-target="5">0</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Proyek Utama</div>
+                  </div>
+                  <div class="rounded-2xl bg-slate-900/80 border border-slate-800/80 p-3 hover:border-emerald-400/40 transition-colors">
+                    <div class="text-2xl font-black text-emerald-400 counter" data-target="4">0</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Pengalaman Kerja</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE TECH & CERT TICKER -->
+    <div class="relative border-y border-slate-800/70 bg-slate-950/60 backdrop-blur-md py-4 overflow-hidden marquee-wrapper">
+      <div class="marquee-track flex items-center gap-8 text-xs sm:text-sm font-semibold tracking-wide text-slate-300">
+        <span class="flex items-center gap-2"><i data-lucide="router" class="w-4 h-4 text-cyan-400"></i> MikroTik MTCNA</span>
+        <span class="flex items-center gap-2"><i data-lucide="server" class="w-4 h-4 text-rose-400"></i> Red Hat RH124</span>
+        <span class="flex items-center gap-2"><i data-lucide="container" class="w-4 h-4 text-sky-400"></i> Kubernetes LFS158</span>
+        <span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i> BNSP KKNI Level II TKJ</span>
+        <span class="flex items-center gap-2"><i data-lucide="code-2" class="w-4 h-4 text-violet-400"></i> Node.js & PostgreSQL</span>
+        <span class="flex items-center gap-2"><i data-lucide="wind" class="w-4 h-4 text-cyan-300"></i> Tailwind CSS & Alpine.js</span>
+        <span class="flex items-center gap-2"><i data-lucide="layers" class="w-4 h-4 text-orange-400"></i> Laravel & PHP MySQL</span>
+        <span class="flex items-center gap-2"><i data-lucide="cpu" class="w-4 h-4 text-amber-400"></i> Hardware Assembly & QC</span>
+        <span class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-indigo-400"></i> Gemini Academy</span>
+        <!-- Duplicated for seamless infinite loop -->
+        <span class="flex items-center gap-2"><i data-lucide="router" class="w-4 h-4 text-cyan-400"></i> MikroTik MTCNA</span>
+        <span class="flex items-center gap-2"><i data-lucide="server" class="w-4 h-4 text-rose-400"></i> Red Hat RH124</span>
+        <span class="flex items-center gap-2"><i data-lucide="container" class="w-4 h-4 text-sky-400"></i> Kubernetes LFS158</span>
+        <span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i> BNSP KKNI Level II TKJ</span>
+        <span class="flex items-center gap-2"><i data-lucide="code-2" class="w-4 h-4 text-violet-400"></i> Node.js & PostgreSQL</span>
+        <span class="flex items-center gap-2"><i data-lucide="wind" class="w-4 h-4 text-cyan-300"></i> Tailwind CSS & Alpine.js</span>
+        <span class="flex items-center gap-2"><i data-lucide="layers" class="w-4 h-4 text-orange-400"></i> Laravel & PHP MySQL</span>
+        <span class="flex items-center gap-2"><i data-lucide="cpu" class="w-4 h-4 text-amber-400"></i> Hardware Assembly & QC</span>
+        <span class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-indigo-400"></i> Gemini Academy</span>
+      </div>
+    </div>
+
+    <!-- TENTANG SAYA (BENTO GRID) -->
+    <section id="tentang" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-cyan-400 mb-3">
+            <i data-lucide="user-circle-2" class="w-4 h-4"></i> Profil & Cerita
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Dari Infrastruktur Fisik hingga Aplikasi Web</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">Gabungan pengalaman lapangan, disiplin administrasi, komunitas IT, dan bisnis nyata.</p>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-5">
+          <!-- Main Bio Card -->
+          <div class="md:col-span-7 glass-card tilt-card rounded-3xl p-6 sm:p-8 reveal">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center text-cyan-300">
+                <i data-lucide="terminal" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">Ringkasan Diri</h3>
+                <p class="text-xs text-slate-400">Tangerang, Banten · Komuter Jakarta</p>
+              </div>
+            </div>
+            <p class="text-slate-300 text-sm sm:text-[15px] leading-relaxed mb-4">
+              Saya adalah mahasiswa aktif <strong class="text-white">S1 Sistem Informasi di Universitas Terbuka</strong> (jalur Non-SIPAS) dan alumni <strong class="text-white">SMK Trimulia Jakarta jurusan Teknik Komputer & Jaringan (TKJ)</strong>. Ketertarikan saya pada dunia teknologi dimulai dari perangkat keras dan jaringan komputer, lalu berkembang hingga administrasi sistem Linux dan pengembangan aplikasi web modern.
+            </p>
+            <p class="text-slate-300 text-sm sm:text-[15px] leading-relaxed">
+              Selain bekerja di lini perakitan laptop presisi dan memiliki pengalaman NOC & IT Support, saya juga mengelola <strong class="text-emerald-300">Permana Laundry</strong> di Kreo Selatan, Tangerang — sekaligus merancang website dan kalkulator tarifnya sendiri. Di luar itu, saya aktif menjadi Admin & Server Manager di komunitas Discord <strong class="text-violet-300">Informasi Teknologi Sharing (ITS)</strong>.
+            </p>
+          </div>
+
+          <!-- Education Card -->
+          <div class="md:col-span-5 glass-card tilt-card rounded-3xl p-6 sm:p-8 reveal reveal-delay-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-11 h-11 rounded-2xl bg-violet-500/15 border border-violet-400/25 flex items-center justify-center text-violet-300">
+                  <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-white">Pendidikan</h3>
+                  <p class="text-xs text-slate-400">Akademik & Kejuruan</p>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800/80 hover:border-violet-400/40 transition-colors">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-xs font-semibold text-violet-300">Mei 2026 – Saat ini</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">Aktif</span>
+                  </div>
+                  <h4 class="text-sm sm:text-base font-bold text-white">S1 Sistem Informasi</h4>
+                  <p class="text-xs text-slate-400 mt-0.5">Universitas Terbuka (Non-SIPAS)</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800/80 hover:border-cyan-400/40 transition-colors">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-xs font-semibold text-cyan-300">Jul 2022 – Mei 2025</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">Lulus</span>
+                  </div>
+                  <h4 class="text-sm sm:text-base font-bold text-white">Teknik Komputer & Jaringan (TKJ)</h4>
+                  <p class="text-xs text-slate-400 mt-0.5">SMK Trimulia Jakarta · Sertifikasi BNSP KKNI Level II</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Mini Highlight Bento Cards -->
+          <div class="md:col-span-4 glass-card tilt-card rounded-3xl p-6 reveal reveal-delay-1">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-300 mb-4">
+              <i data-lucide="store" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-white mb-1.5">Permana Laundry</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Pemilik & pengelola usaha laundry di Kreo Selatan, Tangerang. Lengkap dengan sistem web kalkulator harga, POS, banner promosi, dan QR WhatsApp bisnis.
+            </p>
+          </div>
+
+          <div class="md:col-span-4 glass-card tilt-card rounded-3xl p-6 reveal reveal-delay-2">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-indigo-300 mb-4">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-white mb-1.5">Komunitas ITS (Discord)</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Admin & Server Manager di komunitas <span class="text-slate-200">Informasi Teknologi Sharing (ITS)</span>, termasuk membangun portal registrasi kolaborasi event bersama Gemini Academy.
+            </p>
+          </div>
+
+          <div class="md:col-span-4 glass-card tilt-card rounded-3xl p-6 reveal reveal-delay-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/25 flex items-center justify-center text-amber-300 mb-4">
+              <i data-lucide="book-open-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-white mb-1.5">Berbagi Ilmu Web Dasar</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Menyusun kurikulum praktik mandiri <span class="text-slate-200">Panduan Mengajar HTML & CSS</span> (Sesi 1–4: HTML, Box Model, Flexbox, hingga Mini Project Portofolio).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENGALAMAN KERJA (TIMELINE) -->
+    <section id="pengalaman" class="py-20 sm:py-28 relative">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto mb-16">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-violet-400 mb-3">
+            <i data-lucide="briefcase" class="w-4 h-4"></i> Perjalanan Karier
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Pengalaman Kerja & Magang</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">Rekam jejak dari operasional jaringan, administrasi data, hingga perakitan hardware produksi.</p>
+        </div>
+
+        <div class="relative">
+          <!-- Vertical Glowing Line -->
+          <div class="absolute left-4 sm:left-1/2 sm:-translate-x-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-cyan-400 via-violet-500 to-emerald-400 opacity-40"></div>
+
+          <div class="space-y-10">
+            <!-- Exp 1 -->
+            <div class="relative flex flex-col sm:flex-row sm:items-center reveal">
+              <div class="sm:w-1/2 sm:pr-10 sm:text-right pl-12 sm:pl-0">
+                <div class="glass-card tilt-card rounded-3xl p-6 text-left sm:text-right">
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 mb-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Des 2026 – Saat ini
+                  </span>
+                  <h3 class="text-lg font-bold text-white">Production Operator (Pekerja Lepas)</h3>
+                  <p class="text-xs font-semibold text-cyan-400 mt-0.5 mb-3">PT. Zyrexindo Mandiri Buana Tbk.</p>
+                  <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 leading-relaxed">
+                    <li>Integrasi & perakitan komponen internal laptop presisi hingga unit siap uji lini produksi.</li>
+                    <li>Pemasangan komponen sensitif (baut mikro, konektor fleksibel) & pemeriksaan Quality Control (QC).</li>
+                    <li>Identifikasi dan troubleshooting dasar kendala fisik komponen selama perakitan.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 top-7 sm:top-auto flex items-center justify-center">
+                <span class="pulse-ring absolute w-7 h-7 rounded-full bg-cyan-400/40"></span>
+                <span class="w-4 h-4 rounded-full bg-cyan-400 border-4 border-obsidian shadow-[0_0_16px_rgba(34,211,238,0.9)]"></span>
+              </div>
+              <div class="hidden sm:block sm:w-1/2 sm:pl-10"></div>
+            </div>
+
+            <!-- Exp 2 -->
+            <div class="relative flex flex-col sm:flex-row sm:items-center reveal reveal-delay-1">
+              <div class="hidden sm:block sm:w-1/2 sm:pr-10"></div>
+              <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 top-7 sm:top-auto flex items-center justify-center">
+                <span class="w-4 h-4 rounded-full bg-violet-400 border-4 border-obsidian shadow-[0_0_16px_rgba(139,92,246,0.9)]"></span>
+              </div>
+              <div class="sm:w-1/2 sm:pl-10 pl-12">
+                <div class="glass-card tilt-card rounded-3xl p-6">
+                  <span class="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/25 mb-3">
+                    Mei 2026 – Okt 2026
+                  </span>
+                  <h3 class="text-lg font-bold text-white">Administrator</h3>
+                  <p class="text-xs font-semibold text-violet-300 mt-0.5 mb-3">AK Group</p>
+                  <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 leading-relaxed">
+                    <li>Mengelola administrasi harian, laporan kas, serta pemantauan stok barang secara akurat.</li>
+                    <li>Rekonsiliasi data transaksi POS (<em>majoo</em>) dengan formula spreadsheet (<code class="text-cyan-300 text-xs">IF</code>, <code class="text-cyan-300 text-xs">VLOOKUP/HLOOKUP</code>, <code class="text-cyan-300 text-xs">SUMIF</code>).</li>
+                    <li>Koordinasi lintas tim serta dukungan teknis & pemeliharaan perangkat IT kantor.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Exp 3 -->
+            <div class="relative flex flex-col sm:flex-row sm:items-center reveal reveal-delay-2">
+              <div class="sm:w-1/2 sm:pr-10 sm:text-right pl-12 sm:pl-0">
+                <div class="glass-card tilt-card rounded-3xl p-6 text-left sm:text-right">
+                  <span class="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/25 mb-3">
+                    Agu 2025 – Jan 2026
+                  </span>
+                  <h3 class="text-lg font-bold text-white">Production Operator (Pekerja Lepas)</h3>
+                  <p class="text-xs font-semibold text-sky-300 mt-0.5 mb-3">PT. Zyrexindo Mandiri Buana Tbk.</p>
+                  <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 leading-relaxed">
+                    <li>Merakit & menguji kualitas (QC) komputer, All-in-One PC, dan laptop dalam produksi skala besar.</li>
+                    <li>Upgrade komponen (RAM & modul Wi-Fi) serta pengaplikasian <em>thermal paste</em>.</li>
+                    <li>Instalasi OS Windows dan konfigurasi awal perangkat keras maupun lunak sebelum distribusi.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 top-7 sm:top-auto flex items-center justify-center">
+                <span class="w-4 h-4 rounded-full bg-sky-400 border-4 border-obsidian shadow-[0_0_16px_rgba(56,189,248,0.9)]"></span>
+              </div>
+              <div class="hidden sm:block sm:w-1/2 sm:pl-10"></div>
+            </div>
+
+            <!-- Exp 4 -->
+            <div class="relative flex flex-col sm:flex-row sm:items-center reveal reveal-delay-3">
+              <div class="hidden sm:block sm:w-1/2 sm:pr-10"></div>
+              <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 top-7 sm:top-auto flex items-center justify-center">
+                <span class="w-4 h-4 rounded-full bg-emerald-400 border-4 border-obsidian shadow-[0_0_16px_rgba(52,211,153,0.9)]"></span>
+              </div>
+              <div class="sm:w-1/2 sm:pl-10 pl-12">
+                <div class="glass-card tilt-card rounded-3xl p-6">
+                  <span class="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 mb-3">
+                    Jan – Mar 2024 & Agu – Okt 2024
+                  </span>
+                  <h3 class="text-lg font-bold text-white">NOC & IT Support (Magang)</h3>
+                  <p class="text-xs font-semibold text-emerald-300 mt-0.5 mb-3">PT Dhecyber Flow Indonesia</p>
+                  <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 leading-relaxed">
+                    <li>Memantau stabilitas infrastruktur jaringan secara proaktif untuk meminimalkan downtime.</li>
+                    <li>Konfigurasi router MikroTik, aturan firewall, IP filtering, serta jaringan LAN & Fiber Optik.</li>
+                    <li>Dukungan teknis Level 1 IT Support dan memastikan kelancaran pencadangan (backup) data.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYEK UNGGULAN -->
+    <section id="proyek" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-cyan-400 mb-3">
+              <i data-lucide="folder-kanban" class="w-4 h-4"></i> Karya Terpilih
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Proyek & Eksperimen</h2>
+            <p class="text-slate-400 text-sm sm:text-base mt-2">Klik kartu mana pun untuk melihat detail lengkap arsitektur, fitur, dan teknologi.</p>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div id="project-filters" class="flex flex-wrap gap-2">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-cyan-500 text-obsidian shadow-lg shadow-cyan-500/25 transition-all">Semua</button>
+            <button data-filter="web" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-slate-900/80 border border-slate-700/80 text-slate-300 hover:border-cyan-400/50 transition-all">Web Dev</button>
+            <button data-filter="network" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-slate-900/80 border border-slate-700/80 text-slate-300 hover:border-cyan-400/50 transition-all">Networking & Lab</button>
+            <button data-filter="hardware" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-slate-900/80 border border-slate-700/80 text-slate-300 hover:border-cyan-400/50 transition-all">Hardware & Bisnis</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Cards rendered dynamically by JS so filtering & modal work cleanly -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SERTIFIKASI & KREDENSIAL -->
+    <section id="sertifikasi" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-emerald-400 mb-3">
+            <i data-lucide="award" class="w-4 h-4"></i> Lisensi & Kredensial
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Sertifikasi Resmi & Pelatihan</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">Klik tombol salin untuk langsung menyalin ID kredensial resmi ke clipboard.</p>
+        </div>
+
+        <div id="certs-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Additional Trainings Strip -->
+        <div class="reveal mt-8 glass-card rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center text-cyan-300 shrink-0">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-white">Pelatihan & Kredensial Tambahan</h4>
+              <p class="text-xs text-slate-400 mt-0.5">Microsoft SC-900 (Security, Compliance & Identity) · AI & Security (InfraDigital Foundation) · Teknisi Komputer & Jaringan (PPKD Jakarta Pusat)</p>
+            </div>
+          </div>
+          <span class="text-[11px] font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1.5 rounded-full whitespace-nowrap self-start sm:self-center">Terverifikasi</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEAHLIAN INTERAKTIF -->
+    <section id="keahlian" class="py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-cyan-400 mb-3">
+            <i data-lucide="layers" class="w-4 h-4"></i> Kemampuan Teknis
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Stack & Keahlian Utama</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">Pilih kategori untuk melihat detail keterampilan dan indikator penguasaan.</p>
+        </div>
+
+        <!-- Tabs -->
+        <div id="skill-tabs" class="reveal flex flex-wrap justify-center gap-2.5 mb-10">
+          <button data-tab="networking" class="skill-tab active px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-500 to-sky-600 text-white shadow-lg shadow-cyan-500/20 transition-all inline-flex items-center gap-2">
+            <i data-lucide="network" class="w-4 h-4"></i> Networking & Security
+          </button>
+          <button data-tab="system" class="skill-tab px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-900/80 border border-slate-700/80 text-slate-300 hover:border-cyan-400/50 transition-all inline-flex items-center gap-2">
+            <i data-lucide="server" class="w-4 h-4"></i> System, Cloud & OS
+          </button>
+          <button data-tab="web" class="skill-tab px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-900/80 border border-slate-700/80 text-slate-300 hover:border-cyan-400/50 transition-all inline-flex items-center gap-2">
+            <i data-lucide="code-2" class="w-4 h-4"></i> Web Dev & Database
+          </button>
+          <button data-tab="hardware" class="skill-tab px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-900/80 border border-slate-700/80 text-slate-300 hover:border-cyan-400/50 transition-all inline-flex items-center gap-2">
+            <i data-lucide="cpu" class="w-4 h-4"></i> Hardware, Data & AI
+          </button>
+        </div>
+
+        <div id="skill-content" class="reveal glass-card rounded-3xl p-6 sm:p-8">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SISI LAIN / HOBI & KEHIDUPAN -->
+    <section id="sisi-lain" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-amber-400 mb-3">
+            <i data-lucide="flame" class="w-4 h-4"></i> Di Luar Terminal
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Hobi, Aktivitas & Eksplorasi</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">Hal-hal yang mengisi waktu luang dan menjaga semangat tetap seimbang.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="glass-card tilt-card rounded-3xl p-6 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-400/25 flex items-center justify-center text-rose-300 mb-4">
+              <i data-lucide="dumbbell" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">Olahraga & Fitness</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Rutin <em>calisthenics</em> (bodyweight workout), latihan beban di gym (seperti DM POWER GYM), renang, dan <em>ice skating</em> di BXC.
+            </p>
+          </div>
+
+          <div class="glass-card tilt-card rounded-3xl p-6 reveal reveal-delay-1">
+            <div class="w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-400/25 flex items-center justify-center text-violet-300 mb-4">
+              <i data-lucide="gamepad-2" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">Gaming</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Bermain <em>Blackhawk Rescue Mission 5 (BRM5)</em> di Roblox, <em>Free Fire</em> (guild <code class="text-violet-300 text-xs">sobatid</code>), serta eksplorasi di Minecraft.
+            </p>
+          </div>
+
+          <div class="glass-card tilt-card rounded-3xl p-6 reveal reveal-delay-2">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center text-cyan-300 mb-4">
+              <i data-lucide="wrench" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">Lab & DIY Kreatif</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Uji lab virtual MikroTik, setup webcam HP ke laptop (Iriun / DroidCam OBS), bikin kabel ekstensi USB kustom, dan gantungan kunci paracord.
+            </p>
+          </div>
+
+          <div class="glass-card tilt-card rounded-3xl p-6 reveal reveal-delay-3">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-300 mb-4">
+              <i data-lucide="trending-up" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">Investasi Pribadi</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Memantau & berinvestasi pada saham lokal (Stockbit), reksa dana pasar uang (Bibit), dan saham luar negeri (Pluang).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak" class="py-20 sm:py-28">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal glass-card rounded-[2rem] p-8 sm:p-12 text-center relative overflow-hidden">
+          <div class="absolute -top-20 -right-20 w-64 h-64 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-violet-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-cyan-400 mb-3">
+            <i data-lucide="mail" class="w-4 h-4"></i> Mari Terhubung
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+            Punya Proyek, Peluang Kerja, atau Ingin Berkolaborasi?
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
+            Jangan ragu untuk menghubungi saya melalui email, WhatsApp, atau platform profesional di bawah ini. Saya selalu antusias membahas infrastruktur IT, jaringan, hardware, dan web development.
+          </p>
+
+          <div class="flex flex-wrap justify-center gap-3 mb-8">
+            <button id="copy-email-btn" class="btn-shine inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white text-sm font-semibold shadow-xl shadow-cyan-500/25 hover:-translate-y-0.5 transition-all">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              Defarel06@gmail.com
+            </button>
+            <a href="https://wa.me/6289653074712" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-sm font-semibold hover:bg-emerald-500/25 hover:-translate-y-0.5 transition-all">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              WhatsApp +62 896-5307-4712
+            </a>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3">
+            <a href="https://linkedin.com/in/defarelpermana" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs sm:text-sm font-medium text-slate-200 hover:border-sky-400/50 hover:text-sky-300 transition-all">
+              <i data-lucide="linkedin" class="w-4 h-4 text-sky-400"></i>
+              LinkedIn
+            </a>
+            <a href="https://github.com/DefarelLabs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs sm:text-sm font-medium text-slate-200 hover:border-cyan-400/50 hover:text-cyan-300 transition-all">
+              <i data-lucide="github" class="w-4 h-4 text-cyan-400"></i>
+              GitHub
+            </a>
+            <a href="https://permanalaundry.co-id.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs sm:text-sm font-medium text-slate-200 hover:border-emerald-400/50 hover:text-emerald-300 transition-all">
+              <i data-lucide="globe" class="w-4 h-4 text-emerald-400"></i>
+              Permana Laundry
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800/70 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© 2026 <span class="text-slate-300 font-semibold">Defarel Permana</span>. Dibangun dengan Tailwind CSS & animasi interaktif.</p>
+      <a href="#beranda" class="inline-flex items-center gap-1.5 text-slate-400 hover:text-cyan-400 transition-colors">
+        <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i> Kembali ke atas
+      </a>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div id="project-modal" class="modal-backdrop fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel w-full max-w-2xl max-h-[90vh] overflow-y-auto glass-card rounded-3xl border border-slate-700/80 shadow-2xl">
+      <div class="relative h-56 sm:h-64 overflow-hidden">
+        <img id="modal-image" src="" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent"></div>
+        <button id="close-modal-btn" aria-label="Tutup modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-950/80 border border-slate-700 flex items-center justify-center text-slate-200 hover:text-white hover:border-cyan-400 transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+        <div class="absolute bottom-4 left-6 right-6">
+          <span id="modal-category" class="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 mb-2"></span>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-white"></h3>
+        </div>
+      </div>
+      <div class="p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <span id="modal-role" class="font-semibold text-slate-200"></span>
+          <span id="modal-date"></span>
+        </div>
+        <p id="modal-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-2.5">Highlight & Fitur Utama</h4>
+          <ul id="modal-highlights" class="space-y-2 text-sm text-slate-300"></ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-violet-400 mb-2.5">Teknologi yang Digunakan</h4>
+          <div id="modal-tech" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div id="modal-link-wrap" class="pt-2 hidden">
+          <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-white text-sm font-semibold">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            Kunjungi Website
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 left-1/2 z-[80] flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900/95 border border-cyan-400/40 text-white text-xs sm:text-sm font-medium shadow-2xl shadow-cyan-500/20 backdrop-blur-md">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-message">Berhasil disalin!</span>
+  </div>
+  <script src="./src/js/data.js"></script>
+  <script src="./src/js/main.js"></script>
+</body>
+</html>

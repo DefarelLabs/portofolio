@@ -1,0 +1,12 @@
+{
+  "name": "portofolio-defarel-permana",
+  "version": "1.0.0",
+  "description": "Website portofolio interaktif Defarel Permana dengan Tailwind CSS statis",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
